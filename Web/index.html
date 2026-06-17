@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2MinsBreak - Download</title>
+    <meta
+      name="description"
+      content="Download 2MinsBreak, a liquid micro-break app with Shorts, Indian comedy memes, and 60-word news briefs."
+    />
+    <link rel="icon" href="assets/app-icon.png" />
+    <style>
+      :root {
+        --ink: #050914;
+        --ocean: #004c8f;
+        --blue: #008fd1;
+        --aqua: #38dbf5;
+        --orange: #ff8f14;
+        --gold: #ffbd2e;
+        --glass: rgba(255, 255, 255, 0.12);
+        --glass-strong: rgba(255, 255, 255, 0.2);
+        --text: rgba(255, 255, 255, 0.94);
+        --muted: rgba(255, 255, 255, 0.68);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "SF Pro Display", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 14% 10%, rgba(56, 219, 245, 0.3), transparent 30rem),
+          radial-gradient(circle at 86% 80%, rgba(255, 143, 20, 0.28), transparent 30rem),
+          linear-gradient(135deg, var(--ink), #061b2e 44%, #02050b);
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(to bottom, black, transparent 82%);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 56px;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 14px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 28px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.06)),
+          rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(26px);
+        box-shadow: 0 24px 70px rgba(0, 143, 209, 0.18);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      .brand img {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        box-shadow: 0 0 24px rgba(56, 219, 245, 0.28);
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+        align-items: center;
+        gap: 36px;
+        min-height: calc(100vh - 150px);
+        padding: 56px 0 42px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 18px;
+        padding: 9px 13px;
+        border-radius: 999px;
+        color: #03121c;
+        background: linear-gradient(135deg, var(--aqua), var(--orange));
+        font-size: 13px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 780px;
+        font-size: clamp(52px, 8vw, 104px);
+        line-height: 0.9;
+        letter-spacing: -0.085em;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #ffffff 8%, var(--aqua) 42%, var(--orange));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero p {
+        margin: 24px 0 0;
+        max-width: 640px;
+        color: var(--muted);
+        font-size: clamp(18px, 2vw, 22px);
+        line-height: 1.55;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 34px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 54px;
+        padding: 15px 22px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 900;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          background 180ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button.primary {
+        color: #03121c;
+        background: linear-gradient(135deg, var(--aqua), var(--blue) 52%, var(--orange));
+        box-shadow: 0 18px 48px rgba(56, 219, 245, 0.26);
+      }
+
+      .button.secondary {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.09);
+        backdrop-filter: blur(18px);
+      }
+
+      .device-card {
+        position: relative;
+        padding: 26px;
+        border-radius: 44px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.07)),
+          rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(28px);
+        box-shadow:
+          0 28px 90px rgba(0, 0, 0, 0.38),
+          0 0 80px rgba(0, 143, 209, 0.18);
+      }
+
+      .app-icon {
+        display: block;
+        width: min(100%, 420px);
+        aspect-ratio: 1;
+        margin: 0 auto;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.16),
+          0 28px 80px rgba(0, 0, 0, 0.35),
+          0 0 80px rgba(255, 143, 20, 0.18);
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .stat {
+        min-height: 94px;
+        padding: 16px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .stat strong {
+        display: block;
+        color: white;
+        font-size: 24px;
+        line-height: 1;
+      }
+
+      .stat span {
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.35;
+      }
+
+      .section-title {
+        margin: 20px 0 18px;
+        font-size: clamp(30px, 4vw, 48px);
+        line-height: 1;
+        letter-spacing: -0.055em;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 20px;
+      }
+
+      .feature {
+        padding: 22px;
+        border-radius: 28px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)),
+          rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(22px);
+      }
+
+      .feature .icon {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        color: #03121c;
+        background: linear-gradient(135deg, var(--aqua), var(--orange));
+        font-weight: 900;
+      }
+
+      .feature h3 {
+        margin: 18px 0 10px;
+        font-size: 20px;
+      }
+
+      .feature p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .download-panel {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 20px;
+        align-items: center;
+        margin-top: 48px;
+        padding: 24px;
+        border-radius: 34px;
+        background:
+          linear-gradient(135deg, rgba(56, 219, 245, 0.16), rgba(255, 143, 20, 0.12)),
+          rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(24px);
+      }
+
+      .download-panel h2 {
+        margin: 0;
+        letter-spacing: -0.04em;
+      }
+
+      .download-panel p {
+        margin: 8px 0 0;
+        color: var(--muted);
+      }
+
+      footer {
+        margin-top: 42px;
+        padding-top: 18px;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 13px;
+      }
+
+      @media (max-width: 860px) {
+        .hero,
+        .download-panel {
+          grid-template-columns: 1fr;
+        }
+
+        .features,
+        .stats {
+          grid-template-columns: 1fr;
+        }
+
+        .nav {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .nav-actions {
+          justify-content: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <nav class="nav" aria-label="Primary navigation">
+        <div class="brand">
+          <img src="assets/app-icon.png" alt="2MinsBreak app icon" />
+          <span>2MinsBreak</span>
+        </div>
+        <div class="nav-actions">
+          <a class="pill" href="#features">Features</a>
+          <a class="pill" href="#download">Download</a>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Unlimited deals, memes & news</div>
+          <h1>
+            Your
+            <span class="gradient-text">2 minute</span>
+            break, upgraded.
+          </h1>
+          <p>
+            Swipe through YouTube Shorts, India-focused comedy memes, and crisp
+            60-word news cards in a liquid SwiftUI app built for tiny breaks.
+          </p>
+          <div class="cta-row">
+            <a class="button primary" href="releases/2MinsBreak-macOS-v1.0.0.dmg">
+              Download macOS Release
+            </a>
+            <a class="button secondary" href="../README.md">Read Project Notes</a>
+          </div>
+        </div>
+
+        <aside class="device-card" aria-label="2MinsBreak app preview">
+          <img class="app-icon" src="assets/app-icon.png" alt="2MinsBreak logo" />
+          <div class="stats">
+            <div class="stat">
+              <strong>∞</strong>
+              <span>Swipeable content feeds</span>
+            </div>
+            <div class="stat">
+              <strong>60</strong>
+              <span>Word max news briefs</span>
+            </div>
+            <div class="stat">
+              <strong>IN</strong>
+              <span>India-first meme and news tuning</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="features" aria-labelledby="features-title">
+        <h2 class="section-title" id="features-title">Liquid feeds for quick dopamine.</h2>
+        <div class="features">
+          <article class="feature">
+            <div class="icon">▶</div>
+            <h3>Shorts in Cards</h3>
+            <p>
+              Preference-tuned YouTube Shorts rendered inside liquid glass cards
+              with swipe paging and persistent audio state.
+            </p>
+          </article>
+          <article class="feature">
+            <div class="icon">📰</div>
+            <h3>India News Briefs</h3>
+            <p>
+              The Hindu, Times of India, and Google News feeds compressed into
+              focused 60-word summaries.
+            </p>
+          </article>
+          <article class="feature">
+            <div class="icon">😂</div>
+            <h3>Fresh Indian Memes</h3>
+            <p>
+              Randomized Indian comedy meme sources with seen-item filtering so
+              the feed feels new every time.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="download-panel" id="download" aria-labelledby="download-title">
+        <div>
+          <h2 id="download-title">Release v1.0.0</h2>
+          <p>
+            macOS build packaged as a DMG. iOS distribution should go
+            through TestFlight or App Store signing.
+          </p>
+        </div>
+        <a class="button primary" href="releases/2MinsBreak-macOS-v1.0.0.dmg">
+          Download App
+        </a>
+      </section>
+
+      <footer>
+        Built with SwiftUI, Clean Architecture, MVVM, and a blue/orange liquid
+        interface inspired by the 2 Minute Break icon.
+      </footer>
+    </main>
+  </body>
+</html>
