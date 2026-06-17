@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>2MinsBreak - Download</title>
+    <title>2MinsBreak - Liquid Micro-Break App</title>
     <meta
       name="description"
       content="Download 2MinsBreak, a liquid micro-break app with Shorts, Indian comedy memes, and 60-word news briefs."
@@ -17,10 +17,12 @@
         --aqua: #38dbf5;
         --orange: #ff8f14;
         --gold: #ffbd2e;
+        --violet: #7c4dff;
         --glass: rgba(255, 255, 255, 0.12);
         --glass-strong: rgba(255, 255, 255, 0.2);
         --text: rgba(255, 255, 255, 0.94);
         --muted: rgba(255, 255, 255, 0.68);
+        --release-url: "https://github.com/shubhransh-gupta/2MinsBreak-App/releases/download/v1.0.1/2MinsBreak-macOS-v1.0.1.dmg";
       }
 
       * {
@@ -35,8 +37,9 @@
           "SF Pro Display", "Segoe UI", sans-serif;
         color: var(--text);
         background:
-          radial-gradient(circle at 14% 10%, rgba(56, 219, 245, 0.3), transparent 30rem),
-          radial-gradient(circle at 86% 80%, rgba(255, 143, 20, 0.28), transparent 30rem),
+          radial-gradient(circle at 14% 10%, rgba(56, 219, 245, 0.34), transparent 31rem),
+          radial-gradient(circle at 76% 18%, rgba(124, 77, 255, 0.24), transparent 29rem),
+          radial-gradient(circle at 86% 80%, rgba(255, 143, 20, 0.3), transparent 31rem),
           linear-gradient(135deg, var(--ink), #061b2e 44%, #02050b);
         overflow-x: hidden;
       }
@@ -53,14 +56,53 @@
         mask-image: linear-gradient(to bottom, black, transparent 82%);
       }
 
+      body::after {
+        content: "";
+        position: fixed;
+        inset: -24%;
+        pointer-events: none;
+        background:
+          conic-gradient(from 120deg, transparent, rgba(56, 219, 245, 0.14), transparent, rgba(255, 143, 20, 0.12), transparent),
+          radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 42%);
+        filter: blur(42px);
+        animation: liquid-orbit 18s linear infinite;
+      }
+
       a {
         color: inherit;
       }
 
       .page {
+        position: relative;
+        z-index: 1;
         width: min(1180px, calc(100% - 32px));
         margin: 0 auto;
         padding: 28px 0 56px;
+      }
+
+      .liquid-orb {
+        position: absolute;
+        z-index: -1;
+        width: 280px;
+        aspect-ratio: 1;
+        border-radius: 999px;
+        background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.54), rgba(56, 219, 245, 0.26) 34%, rgba(0, 143, 209, 0.08) 68%, transparent);
+        filter: blur(4px);
+        opacity: 0.55;
+        animation: floaty 8s ease-in-out infinite;
+      }
+
+      .orb-one {
+        top: 120px;
+        right: -110px;
+      }
+
+      .orb-two {
+        left: -130px;
+        bottom: 260px;
+        width: 220px;
+        background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.4), rgba(255, 143, 20, 0.25) 38%, transparent 70%);
+        animation-delay: -3s;
       }
 
       .nav {
@@ -75,7 +117,10 @@
           linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.06)),
           rgba(255, 255, 255, 0.08);
         backdrop-filter: blur(26px);
-        box-shadow: 0 24px 70px rgba(0, 143, 209, 0.18);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.24),
+          0 24px 70px rgba(0, 143, 209, 0.18),
+          0 0 90px rgba(56, 219, 245, 0.12);
       }
 
       .brand {
@@ -170,6 +215,8 @@
       }
 
       .button {
+        position: relative;
+        overflow: hidden;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -196,6 +243,16 @@
         box-shadow: 0 18px 48px rgba(56, 219, 245, 0.26);
       }
 
+      .button.primary::after {
+        content: "";
+        position: absolute;
+        inset: -120% auto -120% -35%;
+        width: 32%;
+        background: rgba(255, 255, 255, 0.58);
+        transform: rotate(18deg);
+        animation: sheen 3.8s ease-in-out infinite;
+      }
+
       .button.secondary {
         color: var(--text);
         background: rgba(255, 255, 255, 0.09);
@@ -212,8 +269,21 @@
           rgba(255, 255, 255, 0.08);
         backdrop-filter: blur(28px);
         box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.28),
           0 28px 90px rgba(0, 0, 0, 0.38),
           0 0 80px rgba(0, 143, 209, 0.18);
+      }
+
+      .device-card::before {
+        content: "";
+        position: absolute;
+        inset: 16px;
+        border-radius: 34px;
+        pointer-events: none;
+        border: 1px solid rgba(56, 219, 245, 0.16);
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.10), transparent 45%),
+          radial-gradient(circle at top right, rgba(255, 143, 20, 0.12), transparent 36%);
       }
 
       .app-icon {
@@ -307,7 +377,7 @@
 
       .download-panel {
         display: grid;
-        grid-template-columns: 1fr auto;
+        grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
         gap: 20px;
         align-items: center;
         margin-top: 48px;
@@ -318,6 +388,10 @@
           rgba(255, 255, 255, 0.08);
         border: 1px solid rgba(255, 255, 255, 0.16);
         backdrop-filter: blur(24px);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.26),
+          0 30px 90px rgba(0, 0, 0, 0.28),
+          0 0 80px rgba(124, 77, 255, 0.14);
       }
 
       .download-panel h2 {
@@ -328,6 +402,72 @@
       .download-panel p {
         margin: 8px 0 0;
         color: var(--muted);
+      }
+
+      .terminal-card {
+        padding: 18px;
+        border-radius: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background:
+          linear-gradient(135deg, rgba(3, 18, 28, 0.78), rgba(3, 18, 28, 0.48)),
+          rgba(255, 255, 255, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      }
+
+      .terminal-card span {
+        display: block;
+        color: var(--aqua);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      code {
+        display: block;
+        margin-top: 10px;
+        padding: 12px;
+        overflow-x: auto;
+        border-radius: 16px;
+        color: rgba(255, 255, 255, 0.92);
+        background: rgba(0, 0, 0, 0.28);
+        font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .release-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      @keyframes liquid-orbit {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes floaty {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        50% {
+          transform: translate3d(-16px, 20px, 0) scale(1.06);
+        }
+      }
+
+      @keyframes sheen {
+        0%,
+        45% {
+          left: -38%;
+        }
+        72%,
+        100% {
+          left: 125%;
+        }
       }
 
       footer {
@@ -361,6 +501,8 @@
   </head>
   <body>
     <main class="page">
+      <div class="liquid-orb orb-one" aria-hidden="true"></div>
+      <div class="liquid-orb orb-two" aria-hidden="true"></div>
       <nav class="nav" aria-label="Primary navigation">
         <div class="brand">
           <img src="Web/assets/app-icon.png" alt="2MinsBreak app icon" />
@@ -382,13 +524,13 @@
           </h1>
           <p>
             Swipe through YouTube Shorts, India-focused comedy memes, and crisp
-            60-word news cards in a liquid SwiftUI app built for tiny breaks.
+            60-word news cards in a futuristic liquid SwiftUI app built for tiny breaks.
           </p>
           <div class="cta-row">
-            <a class="button primary" href="Web/releases/2MinsBreak-macOS-v1.0.0.dmg">
-              Download macOS Release
+            <a class="button primary" href="https://github.com/shubhransh-gupta/2MinsBreak-App/releases/download/v1.0.1/2MinsBreak-macOS-v1.0.1.dmg">
+              Download v1.0.1 for macOS
             </a>
-            <a class="button secondary" href="README.md">Read Project Notes</a>
+            <a class="button secondary" href="https://github.com/shubhransh-gupta/2MinsBreak-App/releases/tag/v1.0.1">View Release Notes</a>
           </div>
         </div>
 
@@ -443,15 +585,27 @@
 
       <section class="download-panel" id="download" aria-labelledby="download-title">
         <div>
-          <h2 id="download-title">Release v1.0.0</h2>
+          <h2 id="download-title">Release v1.0.1</h2>
           <p>
-            macOS build packaged as a DMG. iOS distribution should go
-            through TestFlight or App Store signing.
+            macOS build packaged as a DMG and served directly from GitHub Releases.
+            Download, open the DMG, then move the app to Applications.
           </p>
+          <div class="release-actions">
+            <a class="button primary" href="https://github.com/shubhransh-gupta/2MinsBreak-App/releases/download/v1.0.1/2MinsBreak-macOS-v1.0.1.dmg">
+              Download App
+            </a>
+            <a class="button secondary" href="https://github.com/shubhransh-gupta/2MinsBreak-App/releases/tag/v1.0.1">
+              GitHub Release
+            </a>
+          </div>
         </div>
-        <a class="button primary" href="Web/releases/2MinsBreak-macOS-v1.0.0.dmg">
-          Download App
-        </a>
+        <div class="terminal-card">
+          <span>If macOS blocks launch</span>
+          <p>
+            Run this once after copying the app to Applications:
+          </p>
+          <code>xattr -dr com.apple.quarantine /Applications/2MinsBreak.app</code>
+        </div>
       </section>
 
       <footer>
