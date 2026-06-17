@@ -135,7 +135,7 @@ Useful local build commands:
 The static landing page lives in:
 
 ```text
-Web/index.html
+index.html
 ```
 
 It follows the app's liquid blue/orange visual theme and uses the generated app icon from the asset catalog.
@@ -146,7 +146,7 @@ The local macOS release artifact is:
 Web/releases/2MinsBreak-macOS-v1.0.0.dmg
 ```
 
-Open `Web/index.html` in a browser to preview the download page.
+Open `index.html` in a browser to preview the download page.
 
 ## Notes
 
